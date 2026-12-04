@@ -4,74 +4,74 @@ import string
 from passlib.hash import sha512_crypt
 
 
-OUTPUT_FILE = "hashas.txt"
+OUTPUT_FILE = "hash.txt"
 
-def slaptiko_gerneratorius(lygis: int) -> str:
+def pass_gen(level: int) -> str:
 
 
-	if lygis == 1:
+	if level == 1:
 		return "".join(random.choices(string.ascii_lowercase, k=4))
 
-	elif lygis == 2:
-		aibe = string.ascii_lowercase + string.digits
-		return "".join(random.choices(aibe, k=6))
+	elif level == 2:
+		array = string.ascii_lowercase + string.digits
+		return "".join(random.choices(array, k=6))
 
-	elif lygis == 3:
-		raide_did = random.choice(string.ascii_uppercase)
-		raides_maz = "".join(random.choices(string.ascii_lowercase,k=7))
-		skaitmuo = random.choice(string.digits)
-		specialus = random.choice("!@#$%")
-		return raide_did + raides_maz + skaitmuo + specialus
+	elif level == 3:
+		char_cap = random.choice(string.ascii_uppercase)
+		char_low = "".join(random.choices(string.ascii_lowercase,k=7))
+		digit = random.choice(string.digits)
+		spec = random.choice("!@#$%")
+		return char_cap + char_low + digit + spec
 
-	elif lygis == 4:
-		aibe = string.ascii_letters + string.digits + "!@#$%^&*"
-		return "".join(secrets.choice(aibe) for _ in range(16))
+	elif level == 4:
+		array = string.ascii_letters + string.digits + "!@#$%^&*"
+		return "".join(secrets.choice(array) for _ in range(16))
 
-	elif lygis == 5:
-		ilgos = []
+	elif level == 5:
+		long = []
 		with open ("rockyou.txt", "r", encoding="latin-1") as f:
-			for eilute in f:
-				zodis = eilute.strip()
-				if len(zodis) >= 12:
-					ilgos.append(zodis)
+			for line in f:
+				word = line.strip()
+				if len(word) >= 12:
+					long.append(word)
 
-		return random.choice(ilgos)
+		return random.choice(long)
 	else:
-		raise ValueError("Sudėtingumo lygis turi būti 1-5")
+		raise ValueError("Difficulty level should be 1-5")
 
-def uzmaisyti_slaptazodi(slaptazodis:str) -> str:
-	return sha512_crypt.using(rounds=5000).hash(slaptazodis)
+def hash_pass(password:str) -> str:
+	return sha512_crypt.using(rounds=5000).hash(password)
 
 
 def main():
-	print("Slaptažodžių sudėtingumo demonstracija")
-	print("1 - labai silpnas (4 raidės)")
-	print("2 - silpnas (6 simboliai, raidės+skaitmenys)")
-	print("3 - vidutinis (10 simbolių, atitinka sudėties taisykles)")
-	print("4 - stiprus (16 simbolių)")
-	print("5 - tiesiog slaptažodis iš rockyou.txt")
+	print("Password difficulty demo")
+	print("1 - Very Weak (4 letters)")
+	print("2 - Weak (6 characters, letters+digits)")
+	print("3 - Medium (10 symbols, combination rules)")
+	print("4 - Strong (16 symbols)")
+	print("5 - Password from rockyou.txt")
  
 	try:
-		lygis = int(input("Pasirinkite sudėtingumo lygį (1-5): "))
+		level = int(input(" Select a difficulty level (1-5): "))
 	except ValueError:
-		print("Reikia įvesti skaičių nuo 1 iki 5.")
+		print("You need to input a number (1-5)")
 		return
  
-	if lygis not in (1, 2, 3, 4, 5):
-		print("Netinkamas lygis. Pasirinkite 1, 2, 3, 4 arba 5.")
+	if level not in (1, 2, 3, 4, 5):
+		print(" Unavailable level. Select 1, 2, 3, 4 or 5.")
 		return
  
-	slaptazodis = slaptiko_gerneratorius(lygis)
-	hash_reiksme = uzmaisyti_slaptazodi(slaptazodis)
+	password = pass_gen(level)
+	hash_value = hash_pass(password)
  
     
-	eilute = f"demo_vartotojas:{hash_reiksme}\n"
+	line = f"demo_user:{hash_value}\n"
  
 	with open(OUTPUT_FILE, "w") as f:
-		f.write(eilute)
+		f.write(line)
  
-	print(f"\nSugeneruotas slaptažodis (jūsų akims, palyginimui): {slaptazodis}")
-	print(f"Maišos reikšmė įrašyta į failą: {OUTPUT_FILE}")
+	print(f"\nGenerated password(for comparison): {password}")
+	print(f"Hash value outputed to file: {OUTPUT_FILE}")
  
  
 if __name__ == "__main__":
